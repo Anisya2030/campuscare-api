@@ -13,7 +13,21 @@ return new class extends Migration
     {
         Schema::create('complaint_supporters', function (Blueprint $table) {
             $table->id();
+
+            $table->foreignId('complaint_id')
+                ->constrained()
+                ->onDelete('cascade');
+
+            $table->foreignId('user_id')
+                ->constrained()
+                ->onDelete('cascade');
+
             $table->timestamps();
+
+            $table->unique([
+                'complaint_id',
+                'user_id',
+            ]);
         });
     }
 
